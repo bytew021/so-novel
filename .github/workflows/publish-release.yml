@@ -154,6 +154,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          # actions/checkout 不会配置 git 身份，创建 tag 前必须设上
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
           UPSTREAM="https://github.com/freeok/so-novel.git"
           SHOULD_PUBLISH=true
